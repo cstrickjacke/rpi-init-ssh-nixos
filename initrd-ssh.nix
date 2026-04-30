@@ -17,7 +17,7 @@ in
         port = 222;
         # this includes the ssh keys of all users in the wheel group, but you can just specify some keys manually
         authorizedKeys = [
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH7Xj4BovJiDab1jWKRPCOYwLpNaO5AUMJaw0mWHYCl/ azuread\caistrickland@cai-thinkpad"
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH7Xj4BovJiDab1jWKRPCOYwLpNaO5AUMJaw0mWHYCl/ azuread\\caistrickland@cai-thinkpad"
         ];
       };
       

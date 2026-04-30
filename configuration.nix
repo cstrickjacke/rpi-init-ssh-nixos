@@ -102,6 +102,7 @@
 
   # 4. User Configuration
   users.users.nixos = {
+    shell = pkgs.fish;
     isNormalUser = true;
     extraGroups = [
       "wheel"
@@ -113,7 +114,7 @@
     ];
     # Replace with your actual public key!
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH7Xj4BovJiDab1jWKRPCOYwLpNaO5AUMJaw0mWHYCl/ azuread\caistrickland@cai-thinkpad"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH7Xj4BovJiDab1jWKRPCOYwLpNaO5AUMJaw0mWHYCl/ azuread\\caistrickland@cai-thinkpad"
     ];
   };
 
@@ -145,20 +146,7 @@
   ];
 
   programs.nix-ld.enable = true;
-  programs.zsh = {
-    enable = true;
-    autosuggestions.enable = true;
-    syntaxHighlighting.enable = true;
-    ohMyZsh = {
-      enable = true;
-      theme = "minimal";
-      plugins = [
-        "git"
-        "fzf"
-        "history-substring-search"
-      ];
-    };
-  };
+  programs.fish.enable = true;
   # Allow unfree packages and unstable packages
   nixpkgs.config = {
     allowUnfree = true;
