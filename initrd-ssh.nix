@@ -1,0 +1,26 @@
+{ lib, config, ... }:
+let
+  sshPkg = config.programs.ssh.package;
+in
+{
+  boot.initrd = {
+    extraUtilsCommands = lib.mkAfter ''
+      copy_bin_and_libs ${sshPkg}/bin/ssh-keygen
+    '';
+    network = {
+      postCommands = "echo 'cryptsetup-askpass' >> /root/.profile\nmkdir -p /etc/ssh\nssh-keygen -t ed25519 -N \"\" -f /etc/ssh/ssh_host_key\nchmod 600 /etc/ssh/ssh_host_key";  
+      enable = true;
+      ssh = {
+        extraConfig = "HostKey /etc/ssh/ssh_host_key\n";
+        ignoreEmptyHostKeys = true;
+        enable = true;
+        port = 222;
+        # this includes the ssh keys of all users in the wheel group, but you can just specify some keys manually
+        authorizedKeys = [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH7Xj4BovJiDab1jWKRPCOYwLpNaO5AUMJaw0mWHYCl/ azuread\caistrickland@cai-thinkpad"
+        ];
+      };
+      
+    };
+  };
+}

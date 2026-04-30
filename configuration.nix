@@ -15,7 +15,7 @@
     raspberry-pi-5.display-vc4 # "regular" display connected
     raspberry-pi-5.display-rp1 # for RP1-connected (DPI/composite/MIPI DSI) display
     ./pi5-configtxt.nix
-    ./initrd-ssh-keygen.nix
+    ./initrd-ssh.nix
     #./host-key.nix
   ];
 
@@ -47,20 +47,6 @@
 
   boot.initrd = {
     availableKernelModules = [ "virtio-pci" ];
-    network = {
-      enable = true;
-      ssh = {
-        ignoreEmptyHostKeys = true;
-        
-        enable = true;
-        port = 222;
-        # this includes the ssh keys of all users in the wheel group, but you can just specify some keys manually
-        authorizedKeys = [
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH7Xj4BovJiDab1jWKRPCOYwLpNaO5AUMJaw0mWHYCl/ azuread\caistrickland@cai-thinkpad"
-        ];
-      };
-      postCommands = "echo 'cryptsetup-askpass' >> /root/.profile\nmkdir -p /etc/ssh\nchmod 0755 /bin/ssh-keygen\nssh-keygen -t ed25519 -N \"\" -f /etc/ssh/ssh_host_key\nchmod 600 /etc/ssh/ssh_host_key";
-    };
   };
 
   # 3. Networking & SSH
