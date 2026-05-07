@@ -8,7 +8,7 @@ in
       copy_bin_and_libs ${sshPkg}/bin/ssh-keygen
     '';
     network = {
-      postCommands = "echo 'cryptsetup-askpass' >> /root/.profile\nmkdir -p /etc/ssh\nssh-keygen -t ed25519 -N \"\" -f /etc/ssh/ssh_host_key\nchmod 600 /etc/ssh/ssh_host_key";  
+      postCommands = "echo 'we are at the postCommands phase - attempting to create ssh keys'\necho 'cryptsetup-askpass' >> /root/.profile\nmkdir -p /etc/ssh\nssh-keygen -t ed25519 -N \"\" -f /etc/ssh/ssh_host_key\nchmod 600 /etc/ssh/ssh_host_key";  
       enable = true;
       ssh = {
         extraConfig = "HostKey /etc/ssh/ssh_host_key\n";

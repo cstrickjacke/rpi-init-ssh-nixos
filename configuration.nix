@@ -129,11 +129,11 @@
   # 5. Essential Packages
   environment.systemPackages = with pkgs; [
     vim
-    git
     htop
     libraspberrypi # Tools like vcgencmd
     raspberrypi-eeprom # For updating RPi 4/5 firmware
     wget
+    gh
     git
     fzf
     dig
