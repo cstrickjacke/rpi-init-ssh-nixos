@@ -3,3 +3,4 @@ host.key.pub
 host-key.nix
 host-key.nix
 scratchpad
+host-key-template.nix

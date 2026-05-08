@@ -173,6 +173,8 @@
   # 6. Hardware Tweaks (Optional but recommended)
   # This allows the Pi to use the GPU for hardware acceleration
   hardware.graphics.enable = true;
+
+  # 7. Autoupgrade (the best part about nix!)
   system.autoUpgrade.enable = true;
   system.autoUpgrade.runGarbageCollection = true;
   system.stateVersion = config.system.nixos.release;
