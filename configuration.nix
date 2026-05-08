@@ -44,8 +44,10 @@
   # how to handle the partition.
   boot.loader.raspberry-pi.bootloader = "kernel";
   boot.tmp.useTmpfs = true;
-
   boot.initrd = {
+    preDeviceCommands = ''
+     modprobe vc4 || true
+   '';
     availableKernelModules = [ "virtio-pci" ];
   };
 
