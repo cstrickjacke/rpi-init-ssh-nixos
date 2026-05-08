@@ -26,4 +26,4 @@ https://github.com/nvmd/nixos-raspberrypi
 https://github.com/nvmd/nixos-raspberrypi-demo
 
 ### Notes
-the pi gets "stuck" on boot but password input for the luks partition still works
+the pi may get "stuck" on boot but password input for the luks partition still works, if you cant get in to ssh
